@@ -1,10 +1,14 @@
 package co.edu.udec.examenesacademicos.application.port.out;
 
+import co.edu.udec.examenesacademicos.domain.model.Profesor;
+import java.util.List;
+import java.util.Optional;
 
-/**
- * Puerto de salida - Contrato para persistencia de profesores
- * Define operaciones necesarias para acceder a datos de profesores
- */
 public interface ProfesorRepositoryPort {
-    // TODO: Metodos para acceso a datos de profesores
+    Profesor save(Profesor profesor);
+    Optional<Profesor> findById(Long id);
+    List<Profesor> findAll();
+    void deleteById(Long id);
+    boolean existsById(Long id);
+    void asignarProfesor(Long idAsignatura, Long idProfesor);
 }
