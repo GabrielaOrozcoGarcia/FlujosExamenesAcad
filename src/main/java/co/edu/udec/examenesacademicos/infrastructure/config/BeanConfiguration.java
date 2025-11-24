@@ -2,10 +2,7 @@ package co.edu.udec.examenesacademicos.infrastructure.config;
 
 import co.edu.udec.examenesacademicos.application.port.in.*;
 import co.edu.udec.examenesacademicos.application.port.out.*;
-import co.edu.udec.examenesacademicos.domain.service.GestionAsignaturaService;
-import co.edu.udec.examenesacademicos.domain.service.GestionTemaService;
-import co.edu.udec.examenesacademicos.domain.service.GestionCursoService;
-import co.edu.udec.examenesacademicos.domain.service.GestionProfesorService;
+import co.edu.udec.examenesacademicos.domain.service.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -32,5 +29,19 @@ public class BeanConfiguration {
     @Bean
     public GestionProfesorUseCase gestionProfesorUseCase(ProfesorRepositoryPort profesorRepositoryPort) {
         return new GestionProfesorService(profesorRepositoryPort);
+    }
+
+    @Bean
+    public GestionNotaUseCase gestionNotaUseCase(
+            NotaRepositoryPort notaRepositoryPort,
+            EstudianteAsignaturaRepositoryPort estudianteAsignaturaRepositoryPort,
+            EvaluacionRepositoryPort evaluacionRepositoryPort,
+            UsuarioRepositoryPort usuarioRepositoryPort) {
+        return new GestionNotaService(
+                notaRepositoryPort,
+                estudianteAsignaturaRepositoryPort,
+                evaluacionRepositoryPort,
+                usuarioRepositoryPort
+        );
     }
 }

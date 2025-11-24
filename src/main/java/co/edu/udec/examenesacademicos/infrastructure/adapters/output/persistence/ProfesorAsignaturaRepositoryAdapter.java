@@ -1,8 +1,8 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence;
 
 import co.edu.udec.examenesacademicos.application.port.out.ProfesorAsignaturaRepositoryPort;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence.entity.ProfesorAsignaturaEntity;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence.repository.ProfesorAsignaturaJpaRepository;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.ProfesorAsignaturaEntity;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.output.repository.ProfesorAsignaturaJpaRepository;
 import org.springframework.stereotype.Component;
 
 @Component

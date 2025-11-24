@@ -2,9 +2,9 @@ package co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistenc
 
 import co.edu.udec.examenesacademicos.application.port.out.AsignaturaRepositoryPort;
 import co.edu.udec.examenesacademicos.domain.model.Asignatura;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence.entity.AsignaturaEntity;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence.mapper.AsignaturaMapper;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence.repository.AsignaturaJpaRepository;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.AsignaturaEntity;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.output.mapper.AsignaturaMapper;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.output.repository.AsignaturaJpaRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

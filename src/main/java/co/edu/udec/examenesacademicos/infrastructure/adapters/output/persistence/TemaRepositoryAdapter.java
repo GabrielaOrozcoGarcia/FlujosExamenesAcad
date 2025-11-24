@@ -2,9 +2,9 @@ package co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistenc
 
 import co.edu.udec.examenesacademicos.application.port.out.TemaRepositoryPort;
 import co.edu.udec.examenesacademicos.domain.model.Tema;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence.entity.TemaEntity;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence.mapper.TemaMapper;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.persistence.repository.TemaJpaRepository;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.TemaEntity;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.output.mapper.TemaMapper;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.output.repository.TemaJpaRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
