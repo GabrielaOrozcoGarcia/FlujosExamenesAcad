@@ -3,13 +3,10 @@ package co.edu.udec.examenesacademicos.domain.service;
 import co.edu.udec.examenesacademicos.application.port.in.GestionNotaUseCase;
 import co.edu.udec.examenesacademicos.application.port.out.*;
 import co.edu.udec.examenesacademicos.domain.model.*;
-import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-@Service
 public class GestionNotaService implements GestionNotaUseCase {
 
     private final NotaRepositoryPort notaRepositoryPort;
@@ -26,6 +23,8 @@ public class GestionNotaService implements GestionNotaUseCase {
         this.evaluacionRepositoryPort = evaluacionRepositoryPort;
         this.usuarioRepositoryPort = usuarioRepositoryPort;
     }
+
+    
 
     @Override
     public List<Evaluacion> obtenerEvaluacionesPorAsignatura(Long asignaturaId) {
@@ -48,7 +47,7 @@ public class GestionNotaService implements GestionNotaUseCase {
     @Override
     public List<Nota> registrarNotasMasivamente(List<Nota> notas) {
         if (notas == null || notas.isEmpty()) {
-            throw new IllegalArgumentException("La lista de notas no puede estar vacía");
+            throw new IllegalArgumentException("La lista de notas no puede estar vacia");
         }
 
         Long evaluacionId = notas.get(0).getEvaluacionId();
@@ -94,7 +93,7 @@ public class GestionNotaService implements GestionNotaUseCase {
     private void validarEvaluacionExistente(Long evaluacionId) {
         Optional<Evaluacion> evaluacion = evaluacionRepositoryPort.findById(evaluacionId);
         if (evaluacion.isEmpty()) {
-            throw new IllegalArgumentException("Evaluación no encontrada con ID: " + evaluacionId);
+            throw new IllegalArgumentException("Evaluacion no encontrada con ID: " + evaluacionId);
         }
     }
 

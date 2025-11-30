@@ -1,30 +1,13 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity;
 
-import jakarta.persistence.*;
 
-@Entity
-@Table(name = "usuarios")
 public class UsuarioEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column(nullable = false)
     private String nombre;
-
-    @Column(nullable = false)
     private String apellido;
-
-    @Column(nullable = false, unique = true)
     private String email;
-
-    @Column(nullable = false, unique = true)
     private String codigo;
-
-    @Column(nullable = false)
     private String tipo;
-
-    @Column(nullable = false)
     private Boolean activo;
 
     public UsuarioEntity() {}

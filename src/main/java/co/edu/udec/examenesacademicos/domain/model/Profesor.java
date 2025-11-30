@@ -10,7 +10,7 @@ public class Profesor {
     private String email;
     private String telefono;
     private String especialidad;
-    private Integer añosExperiencia;
+    private Integer aniosExperiencia;
     private String tipoContrato;
     private Boolean activo;
     private List<Asignatura> asignaturasImpartidas;
@@ -31,7 +31,7 @@ public class Profesor {
     }
 
     public Profesor(Long idProfesor, String codigoProfesor, String nombres, String apellidos,
-                    String email, String telefono, String especialidad, Integer añosExperiencia,
+                    String email, String telefono, String especialidad, Integer aniosExperiencia,
                     String tipoContrato, Boolean activo) {
         this.idProfesor = idProfesor;
         this.codigoProfesor = codigoProfesor;
@@ -40,7 +40,7 @@ public class Profesor {
         this.email = email;
         this.telefono = telefono;
         this.especialidad = especialidad;
-        this.añosExperiencia = añosExperiencia;
+        this.aniosExperiencia = aniosExperiencia;
         this.tipoContrato = tipoContrato;
         this.activo = activo;
     }
@@ -102,12 +102,12 @@ public class Profesor {
         this.especialidad = especialidad;
     }
 
-    public Integer getAñosExperiencia() {
-        return añosExperiencia;
+    public Integer getAniosExperiencia() {
+        return aniosExperiencia;
     }
 
-    public void setAñosExperiencia(Integer añosExperiencia) {
-        this.añosExperiencia = añosExperiencia;
+    public void setAniosExperiencia(Integer aniosExperiencia) {
+        this.aniosExperiencia = aniosExperiencia;
     }
 
     public String getTipoContrato() {
@@ -134,7 +134,7 @@ public class Profesor {
         this.asignaturasImpartidas = asignaturasImpartidas;
     }
 
-    // Método conveniente para obtener nombre completo
+    // Metodo conveniente para obtener nombre completo
     public String getNombreCompleto() {
         return nombres + " " + apellidos;
     }
@@ -149,7 +149,7 @@ public class Profesor {
                 ", email='" + email + '\'' +
                 ", telefono='" + telefono + '\'' +
                 ", especialidad='" + especialidad + '\'' +
-                ", añosExperiencia=" + añosExperiencia +
+                ", aniosExperiencia=" + aniosExperiencia +
                 ", tipoContrato='" + tipoContrato + '\'' +
                 ", activo=" + activo +
                 '}';

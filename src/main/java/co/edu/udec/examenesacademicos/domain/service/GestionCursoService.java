@@ -3,61 +3,97 @@ package co.edu.udec.examenesacademicos.domain.service;
 import co.edu.udec.examenesacademicos.application.port.in.GestionCursoUseCase;
 import co.edu.udec.examenesacademicos.application.port.out.CursoRepositoryPort;
 import co.edu.udec.examenesacademicos.domain.model.Curso;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
-@Service
-@Transactional
 public class GestionCursoService implements GestionCursoUseCase {
 
-    private final CursoRepositoryPort cursoRepository;
+    private final CursoRepositoryPort cursoRepositoryPort;
 
-    public GestionCursoService(CursoRepositoryPort cursoRepository) {
-        this.cursoRepository = cursoRepository;
+    public GestionCursoService(CursoRepositoryPort cursoRepositoryPort) {
+        this.cursoRepositoryPort = cursoRepositoryPort;
     }
 
     @Override
     public Curso crearCurso(Curso curso) {
-        return cursoRepository.save(curso);
+        // Validaciones de negocio
+        if (curso.getNombreCurso() == null || curso.getNombreCurso().trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del curso es requerido");
+        }
+        if (curso.getAnioAcademico() == null || curso.getAnioAcademico().trim().isEmpty()) {
+            throw new IllegalArgumentException("El anio academico es requerido");
+        }
+        if (curso.getSemestre() == null || curso.getSemestre().trim().isEmpty()) {
+            throw new IllegalArgumentException("El semestre es requerido");
+        }
+        if (curso.getCapacidadMaxima() == null || curso.getCapacidadMaxima() <= 0) {
+            throw new IllegalArgumentException("La capacidad maxima debe ser mayor a 0");
+        }
+
+        return cursoRepositoryPort.save(curso);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<Curso> obtenerCursoPorId(Long id) {
-        return cursoRepository.findById(id);
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID de curso invalido");
+        }
+        return cursoRepositoryPort.findById(id);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Curso> obtenerTodosLosCursos() {
-        return cursoRepository.findAll();
+        return cursoRepositoryPort.findAll();
     }
 
     @Override
-    public Curso actualizarCurso(Long id, Curso cursoActualizado) {
-        return cursoRepository.findById(id)
-                .map(cursoExistente -> {
-                    cursoExistente.setNombreCurso(cursoActualizado.getNombreCurso());
-                    cursoExistente.setDescripcionCurso(cursoActualizado.getDescripcionCurso());
-                    cursoExistente.setAnioAcademico(cursoActualizado.getAnioAcademico());
-                    cursoExistente.setSemestre(cursoActualizado.getSemestre());
-                    cursoExistente.setCapacidadMaxima(cursoActualizado.getCapacidadMaxima());
-                    return cursoRepository.save(cursoExistente);
-                })
-                .orElseThrow(() -> new RuntimeException("Curso no encontrado con id: " + id));
+    public Curso actualizarCurso(Long id, Curso curso) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID de curso invalido");
+        }
+
+        // Verificar que el curso existe
+        Optional<Curso> cursoExistente = cursoRepositoryPort.findById(id);
+        if (cursoExistente.isEmpty()) {
+            throw new IllegalArgumentException("Curso no encontrado con ID: " + id);
+        }
+
+        // Validaciones de negocio
+        if (curso.getNombreCurso() == null || curso.getNombreCurso().trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del curso es requerido");
+        }
+        if (curso.getCapacidadMaxima() == null || curso.getCapacidadMaxima() <= 0) {
+            throw new IllegalArgumentException("La capacidad maxima debe ser mayor a 0");
+        }
+
+        // Mantener el ID original
+        curso.setIdCurso(id);
+        return cursoRepositoryPort.save(curso);
     }
 
     @Override
     public void eliminarCurso(Long id) {
-        cursoRepository.deleteById(id);
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID de curso invalido");
+        }
+
+        // Verificar que el curso existe
+        if (!cursoRepositoryPort.existsById(id)) {
+            throw new IllegalArgumentException("Curso no encontrado con ID: " + id);
+        }
+
+        cursoRepositoryPort.deleteById(id);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Curso> obtenerCursosPorAnioYSemestre(String anioAcademico, String semestre) {
-        return cursoRepository.findByAnioAcademicoAndSemestre(anioAcademico, semestre);
+        if (anioAcademico == null || anioAcademico.trim().isEmpty()) {
+            throw new IllegalArgumentException("El anio academico es requerido");
+        }
+        if (semestre == null || semestre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El semestre es requerido");
+        }
+
+        return cursoRepositoryPort.findByAnioAcademicoAndSemestre(anioAcademico, semestre);
     }
 }

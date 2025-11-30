@@ -1,46 +1,27 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.mapper;
 
 import co.edu.udec.examenesacademicos.domain.model.Asignatura;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.AsignaturaEntity;
-import org.springframework.stereotype.Component;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
-@Component
 public class AsignaturaMapper {
 
-    public AsignaturaEntity toEntity(Asignatura asignatura) {
-        if (asignatura == null) {
-            return null;
-        }
+    public static Asignatura toDomain(ResultSet rs) throws SQLException {
+        Asignatura asignatura = new Asignatura();
+        asignatura.setIdAsignatura(rs.getLong("id_asignatura"));
+        asignatura.setIdCurso(rs.getLong("id_curso"));
+        asignatura.setIdProfesor(rs.getLong("id_profesor"));
+        asignatura.setNombreAsignatura(rs.getString("nombre_asignatura"));
+        asignatura.setCreditos(rs.getInt("creditos"));
+        asignatura.setDescripcionAsignatura(rs.getString("descripcion_asignatura"));
+        asignatura.setAnioAcademico(rs.getString("anio_academico"));
+        asignatura.setSemestre(rs.getString("semestre"));
+        asignatura.setHorario(rs.getString("horario"));
 
-        AsignaturaEntity entity = new AsignaturaEntity();
-        entity.setIdAsignatura(asignatura.getIdAsignatura());
-        entity.setIdCurso(asignatura.getIdCurso());
-        entity.setIdProfesor(asignatura.getIdProfesor());
-        entity.setNombreAsignatura(asignatura.getNombreAsignatura());
-        entity.setCreditos(asignatura.getCreditos());
-        entity.setDescripcionAsignatura(asignatura.getDescripcionAsignatura());
-        entity.setAnioAcademico(asignatura.getAnioAcademico());
-        entity.setSemestre(asignatura.getSemestre());
-        entity.setHorario(asignatura.getHorario());
+        // Las listas de temas y profesores se cargan por separado
+        asignatura.setTemas(null);
+        asignatura.setProfesoresAsignados(null);
 
-        return entity;
-    }
-
-    public Asignatura toDomain(AsignaturaEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
-        return new Asignatura(
-                entity.getIdAsignatura(),
-                entity.getIdCurso(),
-                entity.getIdProfesor(),
-                entity.getNombreAsignatura(),
-                entity.getCreditos(),
-                entity.getDescripcionAsignatura(),
-                entity.getAnioAcademico(),
-                entity.getSemestre(),
-                entity.getHorario()
-        );
+        return asignatura;
     }
 }

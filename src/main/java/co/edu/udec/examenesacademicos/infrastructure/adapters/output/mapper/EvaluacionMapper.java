@@ -1,40 +1,31 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.mapper;
 
 import co.edu.udec.examenesacademicos.domain.model.Evaluacion;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.EvaluacionEntity;
-import org.springframework.stereotype.Component;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
-@Component
 public class EvaluacionMapper {
 
-    public EvaluacionEntity toEntity(Evaluacion evaluacion) {
-        if (evaluacion == null) return null;
+    public static Evaluacion toDomain(ResultSet rs) throws SQLException {
+        Evaluacion evaluacion = new Evaluacion();
+        evaluacion.setId(rs.getLong("id"));
+        evaluacion.setNombre(rs.getString("nombre"));
+        evaluacion.setTipo(rs.getString("tipo"));
+        evaluacion.setDescripcion(rs.getString("descripcion"));
+        evaluacion.setPorcentaje(rs.getDouble("porcentaje"));
 
-        EvaluacionEntity entity = new EvaluacionEntity();
-        entity.setId(evaluacion.getId());
-        entity.setNombre(evaluacion.getNombre());
-        entity.setTipo(evaluacion.getTipo());
-        entity.setDescripcion(evaluacion.getDescripcion());
-        entity.setPorcentaje(evaluacion.getPorcentaje());
-        entity.setFechaCreacion(evaluacion.getFechaCreacion());
-        entity.setFechaActualizacion(evaluacion.getFechaActualizacion());
-        entity.setAsignaturaId(evaluacion.getAsignaturaId());
-        return entity;
-    }
+        // Convertir Timestamps a LocalDateTime
+        java.sql.Timestamp fechaCreacion = rs.getTimestamp("fecha_creacion");
+        java.sql.Timestamp fechaActualizacion = rs.getTimestamp("fecha_actualizacion");
 
-    public Evaluacion toDomain(EvaluacionEntity entity) {
-        if (entity == null) return null;
+        if (fechaCreacion != null) {
+            evaluacion.setFechaCreacion(fechaCreacion.toLocalDateTime());
+        }
+        if (fechaActualizacion != null) {
+            evaluacion.setFechaActualizacion(fechaActualizacion.toLocalDateTime());
+        }
 
-        Evaluacion evaluacion = new Evaluacion(
-                entity.getNombre(),
-                entity.getTipo(),
-                entity.getDescripcion(),
-                entity.getPorcentaje(),
-                entity.getAsignaturaId()
-        );
-        evaluacion.setId(entity.getId());
-        evaluacion.setFechaCreacion(entity.getFechaCreacion());
-        evaluacion.setFechaActualizacion(entity.getFechaActualizacion());
+        evaluacion.setAsignaturaId(rs.getLong("asignatura_id"));
         return evaluacion;
     }
 }

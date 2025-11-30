@@ -1,34 +1,15 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "evaluaciones")
 public class EvaluacionEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column(nullable = false)
     private String nombre;
-
-    @Column(nullable = false)
     private String tipo;
-
-    @Column(columnDefinition = "TEXT")
     private String descripcion;
-
-    @Column(nullable = false)
     private Double porcentaje;
-
-    @Column(name = "fecha_creacion", nullable = false)
     private LocalDateTime fechaCreacion;
-
-    @Column(name = "fecha_actualizacion", nullable = false)
     private LocalDateTime fechaActualizacion;
-
-    @Column(name = "asignatura_id", nullable = false)
     private Long asignaturaId;
 
     public EvaluacionEntity() {}

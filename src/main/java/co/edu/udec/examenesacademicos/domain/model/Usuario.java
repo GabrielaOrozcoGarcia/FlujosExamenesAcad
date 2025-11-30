@@ -6,7 +6,7 @@ public class Usuario {
     private String apellido;
     private String email;
     private String codigo;
-    private String tipo; // ESTUDIANTE, PROFESOR, ADMIN
+    private String tipo;
     private Boolean activo;
 
     public Usuario() {}

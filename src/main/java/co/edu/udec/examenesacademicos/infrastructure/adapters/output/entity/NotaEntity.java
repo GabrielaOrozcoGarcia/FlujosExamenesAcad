@@ -1,28 +1,13 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "notas")
 public class NotaEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column(nullable = false)
     private Double valor;
-
-    @Column(name = "fecha_registro", nullable = false)
     private LocalDateTime fechaRegistro;
-
-    @Column(name = "grupo")
     private String grupo;
-
-    @Column(name = "evaluacion_id", nullable = false)
     private Long evaluacionId;
-
-    @Column(name = "estudiante_id", nullable = false)
     private Long estudianteId;
 
     public NotaEntity() {}

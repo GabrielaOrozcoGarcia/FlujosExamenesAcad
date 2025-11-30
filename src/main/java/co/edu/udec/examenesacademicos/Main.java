@@ -1,11 +1,10 @@
 package co.edu.udec.examenesacademicos;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+import co.edu.udec.examenesacademicos.infrastructure.adapters.input.swing.MainFrame;
 
-@SpringBootApplication
 public class Main {
     public static void main(String[] args) {
-        SpringApplication.run(Main.class, args);
+        // La aplicacion se inicia desde MainFrame
+        MainFrame.main(args);
     }
 }

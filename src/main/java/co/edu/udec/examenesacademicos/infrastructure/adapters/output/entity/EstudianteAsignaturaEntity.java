@@ -1,24 +1,10 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity;
 
-import jakarta.persistence.*;
-
-@Entity
-@Table(name = "estudiante_asignatura")
 public class EstudianteAsignaturaEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column(name = "estudiante_id", nullable = false)
     private Long estudianteId;
-
-    @Column(name = "asignatura_id", nullable = false)
     private Long asignaturaId;
-
-    @Column(name = "nombre_estudiante", nullable = false)
     private String nombreEstudiante;
-
-    @Column(name = "codigo_estudiante", nullable = false)
     private String codigoEstudiante;
 
     public EstudianteAsignaturaEntity() {}

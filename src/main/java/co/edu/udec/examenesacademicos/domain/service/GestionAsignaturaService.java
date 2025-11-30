@@ -4,76 +4,114 @@ import co.edu.udec.examenesacademicos.application.port.in.GestionAsignaturaUseCa
 import co.edu.udec.examenesacademicos.application.port.out.AsignaturaRepositoryPort;
 import co.edu.udec.examenesacademicos.application.port.out.ProfesorRepositoryPort;
 import co.edu.udec.examenesacademicos.domain.model.Asignatura;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
-@Service
-@Transactional
 public class GestionAsignaturaService implements GestionAsignaturaUseCase {
 
-    private final AsignaturaRepositoryPort asignaturaRepository;
-    private final ProfesorRepositoryPort profesorRepository;
+    private final AsignaturaRepositoryPort asignaturaRepositoryPort;
+    private final ProfesorRepositoryPort profesorRepositoryPort;
 
-    public GestionAsignaturaService(AsignaturaRepositoryPort asignaturaRepository,
-                                    ProfesorRepositoryPort profesorRepository) {
-        this.asignaturaRepository = asignaturaRepository;
-        this.profesorRepository = profesorRepository;
+    public GestionAsignaturaService(AsignaturaRepositoryPort asignaturaRepositoryPort,
+                                    ProfesorRepositoryPort profesorRepositoryPort) {
+        this.asignaturaRepositoryPort = asignaturaRepositoryPort;
+        this.profesorRepositoryPort = profesorRepositoryPort;
     }
 
     @Override
     public Asignatura crearAsignatura(Asignatura asignatura) {
-        return asignaturaRepository.save(asignatura);
+        // Validaciones de negocio
+        if (asignatura.getNombreAsignatura() == null || asignatura.getNombreAsignatura().trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre de la asignatura es requerido");
+        }
+        if (asignatura.getCreditos() == null || asignatura.getCreditos() <= 0) {
+            throw new IllegalArgumentException("Los creditos deben ser mayores a 0");
+        }
+        if (asignatura.getIdCurso() == null) {
+            throw new IllegalArgumentException("El ID del curso es requerido");
+        }
+
+        return asignaturaRepositoryPort.save(asignatura);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<Asignatura> obtenerAsignaturaPorId(Long id) {
-        return asignaturaRepository.findById(id);
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID de asignatura invalido");
+        }
+        return asignaturaRepositoryPort.findById(id);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Asignatura> obtenerTodasLasAsignaturas() {
-        return asignaturaRepository.findAll();
+        return asignaturaRepositoryPort.findAll();
     }
 
     @Override
-    public Asignatura actualizarAsignatura(Long id, Asignatura asignaturaActualizada) {
-        return asignaturaRepository.findById(id)
-                .map(asignaturaExistente -> {
-                    asignaturaExistente.setNombreAsignatura(asignaturaActualizada.getNombreAsignatura());
-                    asignaturaExistente.setCreditos(asignaturaActualizada.getCreditos());
-                    asignaturaExistente.setDescripcionAsignatura(asignaturaActualizada.getDescripcionAsignatura());
-                    asignaturaExistente.setAnioAcademico(asignaturaActualizada.getAnioAcademico());
-                    asignaturaExistente.setSemestre(asignaturaActualizada.getSemestre());
-                    asignaturaExistente.setHorario(asignaturaActualizada.getHorario());
-                    return asignaturaRepository.save(asignaturaExistente);
-                })
-                .orElseThrow(() -> new RuntimeException("Asignatura no encontrada con id: " + id));
+    public Asignatura actualizarAsignatura(Long id, Asignatura asignatura) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID de asignatura invalido");
+        }
+
+        // Verificar que la asignatura existe
+        Optional<Asignatura> asignaturaExistente = asignaturaRepositoryPort.findById(id);
+        if (asignaturaExistente.isEmpty()) {
+            throw new IllegalArgumentException("Asignatura no encontrada con ID: " + id);
+        }
+
+        // Validaciones de negocio
+        if (asignatura.getNombreAsignatura() == null || asignatura.getNombreAsignatura().trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre de la asignatura es requerido");
+        }
+        if (asignatura.getCreditos() == null || asignatura.getCreditos() <= 0) {
+            throw new IllegalArgumentException("Los creditos deben ser mayores a 0");
+        }
+
+        // Mantener el ID original
+        asignatura.setIdAsignatura(id);
+        return asignaturaRepositoryPort.save(asignatura);
     }
 
     @Override
     public void eliminarAsignatura(Long id) {
-        asignaturaRepository.deleteById(id);
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID de asignatura invalido");
+        }
+
+        // Verificar que la asignatura existe
+        if (!asignaturaRepositoryPort.existsById(id)) {
+            throw new IllegalArgumentException("Asignatura no encontrada con ID: " + id);
+        }
+
+        asignaturaRepositoryPort.deleteById(id);
     }
 
-
-
     @Override
-    @Transactional
     public Asignatura asignarProfesor(Long idAsignatura, Long idProfesor) {
-        Asignatura asignatura = asignaturaRepository.findById(idAsignatura)
-                .orElseThrow(() -> new RuntimeException("Asignatura no encontrada"));
+        if (idAsignatura == null || idAsignatura <= 0) {
+            throw new IllegalArgumentException("ID de asignatura invalido");
+        }
+        if (idProfesor == null || idProfesor <= 0) {
+            throw new IllegalArgumentException("ID de profesor invalido");
+        }
 
-        profesorRepository.findById(idProfesor)
-                .orElseThrow(() -> new RuntimeException("Profesor no encontrado"));
+        // Verificar que la asignatura existe
+        Optional<Asignatura> asignaturaOpt = asignaturaRepositoryPort.findById(idAsignatura);
+        if (asignaturaOpt.isEmpty()) {
+            throw new IllegalArgumentException("Asignatura no encontrada con ID: " + idAsignatura);
+        }
 
+        // Verificar que el profesor existe
+        Optional<co.edu.udec.examenesacademicos.domain.model.Profesor> profesorOpt =
+                profesorRepositoryPort.findById(idProfesor);
+        if (profesorOpt.isEmpty()) {
+            throw new IllegalArgumentException("Profesor no encontrado con ID: " + idProfesor);
+        }
 
+        Asignatura asignatura = asignaturaOpt.get();
         asignatura.setIdProfesor(idProfesor);
 
-        return asignaturaRepository.save(asignatura);
+        // Actualizar la asignatura con el profesor asignado
+        return asignaturaRepositoryPort.save(asignatura);
     }
 }

@@ -1,41 +1,17 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "asignaturas")
 public class AsignaturaEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_asignatura")
     private Long idAsignatura;
-
-    @Column(name = "id_curso", nullable = false)
     private Long idCurso;
-
-    @Column(name = "id_profesor")
     private Long idProfesor;
-
-    @Column(name = "nombre_asignatura", nullable = false)
     private String nombreAsignatura;
-
-    @Column(name = "creditos", nullable = false)
     private Integer creditos;
-
-    @Column(name = "descripcion_asignatura")
     private String descripcionAsignatura;
-
-    @Column(name = "anio_academico", nullable = false)
     private String anioAcademico;
-
-    @Column(name = "semestre", nullable = false)
     private String semestre;
-
-    @Column(name = "horario")
     private String horario;
-
-    @Column(name = "fecha_creacion", updatable = false)
     private LocalDateTime fechaCreacion;
 
     // Constructores
@@ -53,11 +29,6 @@ public class AsignaturaEntity {
         this.anioAcademico = anioAcademico;
         this.semestre = semestre;
         this.horario = horario;
-    }
-
-    @PrePersist
-    protected void onCreate() {
-        fechaCreacion = LocalDateTime.now();
     }
 
     // Getters y Setters

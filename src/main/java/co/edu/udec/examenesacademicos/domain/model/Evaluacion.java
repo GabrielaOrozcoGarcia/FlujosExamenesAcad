@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 public class Evaluacion {
     private Long id;
     private String nombre;
-    private String tipo; // CONTROL_ESCRITO, PRACTICA
+    private String tipo;
     private String descripcion;
     private Double porcentaje;
     private LocalDateTime fechaCreacion;

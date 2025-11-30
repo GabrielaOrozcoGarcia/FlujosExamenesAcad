@@ -1,48 +1,26 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.mapper;
 
 import co.edu.udec.examenesacademicos.domain.model.Profesor;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.ProfesorEntity;
-import org.springframework.stereotype.Component;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
-@Component
 public class ProfesorMapper {
 
-    public ProfesorEntity toEntity(Profesor profesor) {
-        if (profesor == null) {
-            return null;
-        }
-
-        ProfesorEntity entity = new ProfesorEntity();
-        entity.setIdProfesor(profesor.getIdProfesor());
-        entity.setCodigoProfesor(profesor.getCodigoProfesor());
-        entity.setNombres(profesor.getNombres());
-        entity.setApellidos(profesor.getApellidos());
-        entity.setEmail(profesor.getEmail());
-        entity.setTelefono(profesor.getTelefono());
-        entity.setEspecialidad(profesor.getEspecialidad());
-        entity.setAñosExperiencia(profesor.getAñosExperiencia());
-        entity.setTipoContrato(profesor.getTipoContrato());
-        entity.setActivo(profesor.getActivo());
-
-        return entity;
-    }
-
-    public Profesor toDomain(ProfesorEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
+    public static Profesor toDomain(ResultSet rs) throws SQLException {
         Profesor profesor = new Profesor();
-        profesor.setIdProfesor(entity.getIdProfesor());
-        profesor.setCodigoProfesor(entity.getCodigoProfesor());
-        profesor.setNombres(entity.getNombres());
-        profesor.setApellidos(entity.getApellidos());
-        profesor.setEmail(entity.getEmail());
-        profesor.setTelefono(entity.getTelefono());
-        profesor.setEspecialidad(entity.getEspecialidad());
-        profesor.setAñosExperiencia(entity.getAñosExperiencia());
-        profesor.setTipoContrato(entity.getTipoContrato());
-        profesor.setActivo(entity.getActivo());
+        profesor.setIdProfesor(rs.getLong("id_profesor"));
+        profesor.setCodigoProfesor(rs.getString("codigo_profesor"));
+        profesor.setNombres(rs.getString("nombres"));
+        profesor.setApellidos(rs.getString("apellidos"));
+        profesor.setEmail(rs.getString("email"));
+        profesor.setTelefono(rs.getString("telefono"));
+        profesor.setEspecialidad(rs.getString("especialidad"));
+        profesor.setAniosExperiencia(rs.getInt("anios_experiencia"));
+        profesor.setTipoContrato(rs.getString("tipo_contrato"));
+        profesor.setActivo(rs.getBoolean("activo"));
+
+        // La lista de asignaturas se carga por separado
+        profesor.setAsignaturasImpartidas(null);
 
         return profesor;
     }

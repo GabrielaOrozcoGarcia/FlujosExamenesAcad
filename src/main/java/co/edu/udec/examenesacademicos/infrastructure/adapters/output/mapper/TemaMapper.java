@@ -1,40 +1,20 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.mapper;
 
 import co.edu.udec.examenesacademicos.domain.model.Tema;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.TemaEntity;
-import org.springframework.stereotype.Component;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
-@Component
 public class TemaMapper {
 
-    public TemaEntity toEntity(Tema tema) {
-        if (tema == null) {
-            return null;
-        }
+    public static Tema toDomain(ResultSet rs) throws SQLException {
+        Tema tema = new Tema();
+        tema.setIdTema(rs.getLong("id_tema"));
+        tema.setIdAsignatura(rs.getLong("id_asignatura"));
+        tema.setNombreTema(rs.getString("nombre_tema"));
+        tema.setDescripcionTema(rs.getString("descripcion_tema"));
+        tema.setRecursos(rs.getString("recursos"));
+        tema.setNivelDificultadTema(rs.getString("nivel_dificultad_tema"));
 
-        TemaEntity entity = new TemaEntity();
-        entity.setIdTema(tema.getIdTema());
-        entity.setIdAsignatura(tema.getIdAsignatura());
-        entity.setNombreTema(tema.getNombreTema());
-        entity.setDescripcionTema(tema.getDescripcionTema());
-        entity.setRecursos(tema.getRecursos());
-        entity.setNivelDificultadTema(tema.getNivelDificultadTema());
-
-        return entity;
-    }
-
-    public Tema toDomain(TemaEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
-        return new Tema(
-                entity.getIdTema(),
-                entity.getIdAsignatura(),
-                entity.getNombreTema(),
-                entity.getDescripcionTema(),
-                entity.getRecursos(),
-                entity.getNivelDificultadTema()
-        );
+        return tema;
     }
 }

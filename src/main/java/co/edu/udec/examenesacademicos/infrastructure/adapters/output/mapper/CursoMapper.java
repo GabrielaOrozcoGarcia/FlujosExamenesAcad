@@ -1,40 +1,23 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.mapper;
 
 import co.edu.udec.examenesacademicos.domain.model.Curso;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.CursoEntity;
-import org.springframework.stereotype.Component;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
-@Component
 public class CursoMapper {
 
-    public CursoEntity toEntity(Curso curso) {
-        if (curso == null) {
-            return null;
-        }
+    public static Curso toDomain(ResultSet rs) throws SQLException {
+        Curso curso = new Curso();
+        curso.setIdCurso(rs.getLong("id_curso"));
+        curso.setNombreCurso(rs.getString("nombre_curso"));
+        curso.setDescripcionCurso(rs.getString("descripcion_curso"));
+        curso.setAnioAcademico(rs.getString("anio_academico"));
+        curso.setSemestre(rs.getString("semestre"));
+        curso.setCapacidadMaxima(rs.getInt("capacidad_maxima"));
 
-        CursoEntity entity = new CursoEntity();
-        entity.setIdCurso(curso.getIdCurso());
-        entity.setNombreCurso(curso.getNombreCurso());
-        entity.setDescripcionCurso(curso.getDescripcionCurso());
-        entity.setAnioAcademico(curso.getAnioAcademico());
-        entity.setSemestre(curso.getSemestre());
-        entity.setCapacidadMaxima(curso.getCapacidadMaxima());
+        // La lista de asignaturas se carga por separado
+        curso.setAsignaturas(null);
 
-        return entity;
-    }
-
-    public Curso toDomain(CursoEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
-        return new Curso(
-                entity.getIdCurso(),
-                entity.getNombreCurso(),
-                entity.getDescripcionCurso(),
-                entity.getAnioAcademico(),
-                entity.getSemestre(),
-                entity.getCapacidadMaxima()
-        );
+        return curso;
     }
 }

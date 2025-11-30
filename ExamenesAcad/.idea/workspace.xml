@@ -11,7 +11,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
@@ -26,7 +26,8 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Flujo1",
+    "git-widget-placeholder": "GestionAcad-RegistroNotas",
+    "ignore.virus.scanning.warn.message": "true",
     "last_opened_file_path": "D:/mi_entorno_java/ExamenesAcad/ExamenesAcad",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -53,6 +54,7 @@
       <updated>1763812308095</updated>
       <workItem from="1763812319915" duration="611000" />
       <workItem from="1763932156414" duration="69000" />
+      <workItem from="1764211131227" duration="214000" />
     </task>
     <servers />
   </component>

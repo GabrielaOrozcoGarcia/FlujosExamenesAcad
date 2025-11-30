@@ -1,36 +1,25 @@
-// infrastructure/adapters/output/persistence/mapper/NotaMapper.java
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.mapper;
 
 import co.edu.udec.examenesacademicos.domain.model.Nota;
-import co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity.NotaEntity;
-import org.springframework.stereotype.Component;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
-@Component
 public class NotaMapper {
 
-    public NotaEntity toEntity(Nota nota) {
-        if (nota == null) return null;
+    public static Nota toDomain(ResultSet rs) throws SQLException {
+        Nota nota = new Nota();
+        nota.setId(rs.getLong("id"));
+        nota.setValor(rs.getDouble("valor"));
 
-        return new NotaEntity(
-                nota.getValor(),
-                nota.getFechaRegistro(),
-                nota.getGrupo(),
-                nota.getEvaluacionId(),
-                nota.getEstudianteId()
-        );
-    }
+        // Convertir Timestamp a LocalDateTime
+        java.sql.Timestamp timestamp = rs.getTimestamp("fecha_registro");
+        if (timestamp != null) {
+            nota.setFechaRegistro(timestamp.toLocalDateTime());
+        }
 
-    public Nota toDomain(NotaEntity entity) {
-        if (entity == null) return null;
-
-        Nota nota = new Nota(
-                entity.getValor(),
-                entity.getFechaRegistro(),
-                entity.getGrupo(),
-                entity.getEvaluacionId(),
-                entity.getEstudianteId()
-        );
-        nota.setId(entity.getId());
+        nota.setGrupo(rs.getString("grupo"));
+        nota.setEvaluacionId(rs.getLong("evaluacion_id"));
+        nota.setEstudianteId(rs.getLong("estudiante_id"));
         return nota;
     }
 }

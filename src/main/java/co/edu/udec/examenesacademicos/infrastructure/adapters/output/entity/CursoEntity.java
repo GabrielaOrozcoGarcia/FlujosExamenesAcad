@@ -1,28 +1,15 @@
 package co.edu.udec.examenesacademicos.infrastructure.adapters.output.entity;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "cursos")
 public class CursoEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idCurso;
-
     private String nombreCurso;
     private String descripcionCurso;
     private String anioAcademico;
     private String semestre;
     private Integer capacidadMaxima;
-
-    @Column(updatable = false)
     private LocalDateTime fechaCreacion;
-
-    @PrePersist
-    protected void onCreate() {
-        fechaCreacion = LocalDateTime.now();
-    }
 
     // Constructores
     public CursoEntity() {}
